@@ -48,7 +48,7 @@ async def create_booking(
             detail=f"Desk is occupated"
         )
     
-    total_time = booking_data.end_at - booking_data.start_at
+    total_time = (booking_data.end_at - booking_data.start_at).total_seconds
     total_time_hours = total_time / 3600
     total_price = int(total_time_hours * desk.price)
 
