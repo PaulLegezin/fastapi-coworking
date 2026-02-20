@@ -40,6 +40,7 @@ class BookingResponse(BookingBase):
     id: int
     user: UserResponse
     desk: DeskResponse
+    total_cost: int
 
     class Config:
         from_attributes = True

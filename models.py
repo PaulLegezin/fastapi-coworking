@@ -33,6 +33,7 @@ class Booking(Base):
     desk_id: Mapped[int]= mapped_column(ForeignKey("desks.id"))
     start_at: Mapped[datetime]
     end_at: Mapped[datetime]
+    total_cost: Mapped[int] = mapped_column(Computed("desks.price" * ("bookings.end_at" - "bookings.start_at")))
 
     user: Mapped["User"] = relationship()
     desk: Mapped[Desk] = relationship(back_populates="bookings")
